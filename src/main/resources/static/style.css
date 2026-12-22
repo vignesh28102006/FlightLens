@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f6;color:#122c40;font:15px system-ui,sans-serif}
+main,nav{width:min(94%,1170px);margin:auto}
+header{background:#102e43;color:white}
+nav,.line,form{display:flex;align-items:center;gap:18px}
+nav{height:72px}nav strong{font-size:24px;letter-spacing:-.8px}a{color:white;margin-left:auto}
+small,.labels,footer{font-size:12px;font-weight:600;letter-spacing:.04em;color:#537082}
+nav small{color:#93ddd0}
+main{padding:32px 0}.line{justify-content:space-between;flex-wrap:wrap}
+h1,h2{letter-spacing:-.035em;margin:0}h1{font-size:34px}h2{font-size:25px;margin-top:18px}
+.pill{color:#006356;background:#d9eee8;padding:8px 13px;border-radius:99px;font-weight:600}
+form,.panel{border:1px solid #dbe3e7;background:white;border-radius:15px}
+form{margin:24px 0;gap:10px;padding:12px}
+input,button,select{font:inherit;line-height:1.4;padding:12px;border-radius:8px;border:1px solid #d7e1e6;color:inherit;background:white}
+button,select,summary{cursor:pointer}button{border:none;font-weight:600;background:#006c64;color:white}
+button:disabled{opacity:.6}button:hover{filter:brightness(.9)}
+#question{flex:1;min-width:0}#mode{background:#ebf2f5}#run{padding-inline:25px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px}
+.panel{padding:24px;margin-bottom:16px}
+p,footer{color:#526879;line-height:1.55}
+code,.mono{font:13px/1.6 monospace;overflow-wrap:anywhere}
+code{display:block;padding:12px;background:#eff5f6;border-radius:6px;color:#154c60}
+.plain,.link{background:white;color:#006c64;padding:0;font-size:14px;text-align:left}
+.link{display:block;padding:12px 0;border-top:1px solid #e7edef;border-radius:0;width:100%;line-height:1.5}
+aside small{display:block;margin-bottom:13px}
+#chart{margin-top:18px}
+.row{display:grid;grid-template-columns:92px 1fr 98px 100px;text-align:right;gap:12px;align-items:center;border-bottom:1px solid #edf1f3;padding:11px 0;font-variant-numeric:tabular-nums}
+.row>:nth-child(-n+2){text-align:left}.track{height:14px;position:relative;background:#eef4f4;border-radius:3px}
+.bar{position:absolute;height:100%;border-radius:3px}.labels{text-transform:uppercase;font-size:11px}
+[role=alert]{color:#a33e25}
+@media(max-width:900px){.layout{grid-template-columns:1fr}nav small{display:none}form{flex-direction:column;align-items:stretch}#question{width:100%}.panel{padding:15px}.row{grid-template-columns:68px 1fr 68px 70px;gap:5px;font-size:12px}.labels{font-size:10px}h1{font-size:28px}}

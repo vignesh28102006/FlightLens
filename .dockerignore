@@ -1,0 +1,10 @@
+*
+!pom.xml
+!ui
+!ui/**
+ui/node_modules
+!src
+!src/**
+src/main/resources/static/app.js
+!data
+!data/*.csv.gz

@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: flights
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    volumes: ["flights:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flights"]
+      interval: 3s
+      timeout: 4s
+      retries: 30
+  app:
+    build: .
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      BIND_ADDRESS: 0.0.0.0
+      DB_PASSWORD: ${DB_PASSWORD}
+      LENS_PASSWORD: ${LENS_PASSWORD:?Set LENS_PASSWORD}
+      OLLAMA_URL: ${OLLAMA_URL:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:18082:8080"]
+volumes:
+  flights:
