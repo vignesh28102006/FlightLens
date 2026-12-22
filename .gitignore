@@ -1,0 +1,7 @@
+.local/
+target/
+node_modules/
+.env
+*.log
+__pycache__/
+src/main/resources/static/app.js

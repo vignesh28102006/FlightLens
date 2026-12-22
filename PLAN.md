@@ -1,0 +1,13 @@
+# FlightLens · December 22–27, 2026
+Build a reproducible flight analytics portfolio project with two ways to ask the same question.
+
+| Target | Work | Evidence |
+|---|---|---|
+| Dec 22 | Source three months of public domestic flight data | Archive hashes and independent record counts |
+| Dec 23 | Stream into PostgreSQL, define measures | Atomic imports, null handling and indexes |
+| Dec 24 | Tokenizer, parser, typed query tree and SQL compiler | Reject unsupported requests and bind values |
+| Dec 25 | Natural language, local model and metric documentation | Show the interpreted query and assumptions |
+| Dec 26 | React charts, saved session history, Docker | Browser and isolation tests |
+| Dec 27 | Independent answer checks and release | Timings, limitations, résumé bullets and tagged source |
+
+Keep the repository private. No public deployment or paid API. Never send flight rows to the model. The same compiler must validate typed and generated queries. Measure model translation separately from database correctness.
