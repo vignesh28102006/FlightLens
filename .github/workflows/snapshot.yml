@@ -1,0 +1,25 @@
+name: Pin Q1 public dataset
+on: workflow_dispatch
+permissions:
+  actions: read
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51122097333
+          name: flights
+          path: data
+      - run: |
+          gzip -t data/*.csv.gz
+          zcat data/2024-01.csv.gz | head -n 3
+          cat data/source.txt
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add data/*.csv.gz data/source.txt
+          git commit -m "Pin three reproducible BTS monthly extracts for offline use"
+          git push
