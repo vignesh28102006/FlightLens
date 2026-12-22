@@ -11,3 +11,9 @@ Build a reproducible flight analytics portfolio project with two ways to ask the
 | Dec 27 | Independent answer checks and release | Timings, limitations, résumé bullets and tagged source |
 
 Keep the repository private. No public deployment or paid API. Never send flight rows to the model. The same compiler must validate typed and generated queries. Measure model translation separately from database correctness.
+
+## Release review
+
+Completed December 22. [CI](https://github.com/vignesh28102006/FlightLens/actions/runs/51126458782) rebuilt the Compose application, checked numerical values and rankings, and exercised Chrome. Local checks covered nine model questions and the indexed query experiment. See [evidence](docs/portfolio.md).
+
+The v1 implementation uses direct Ollama structured inference, JDBC COPY and a bounded query language. Metric definitions are stored alongside their SQL expressions. No external model API, vector database, distributed cache or cloud service is required. Multi-user account provisioning, additional quarters, richer language support and broader evaluation remain future work.
