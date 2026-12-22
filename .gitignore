@@ -5,3 +5,9 @@ node_modules/
 *.log
 __pycache__/
 src/main/resources/static/app.js
+evaluation.json
+model.json
+index-results.json
+dashboard.png
+!docs/*.json
+!docs/dashboard.png

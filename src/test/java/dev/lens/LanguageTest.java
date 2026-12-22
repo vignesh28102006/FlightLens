@@ -4,6 +4,15 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class LanguageTest {
+    @Test void explicitFiltersArePreserved() {
+        var q=Language.parse(Interpreter.compose("Top 4 airlines from JFK in March 2024","FLIGHTS","AIRLINE"));
+        assertEquals(4,q.limit());
+        assertEquals(2,q.filters().size());
+        assertEquals("JFK",q.filters().getLast().value());
+        assertFalse(Constraints.forModel("Monthly totals in March 2024").contains("March"));
+        assertThrows(IllegalArgumentException.class,()->Interpreter.compose("Flights in 2025","FLIGHTS","MONTH"));
+        assertThrows(IllegalArgumentException.class,()->Interpreter.compose("Unknown","UNSUPPORTED","MONTH"));
+    }
     @Test void everyExampleCompiles() {
         Interpreter.examples.values().forEach(q->Language.compile(Language.parse(q)));
     }

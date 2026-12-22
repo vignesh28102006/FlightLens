@@ -1,0 +1,343 @@
+{
+  "records": 1658259,
+  "cases": [
+    {
+      "query": "CANCELLATION BY AIRLINE MIN 1000",
+      "groups": 10,
+      "http_ms": 251.4,
+      "rows": [
+        {
+          "label": "AS",
+          "flights": 54277,
+          "value": 6.26
+        },
+        {
+          "label": "UA",
+          "flights": 180618,
+          "value": 2.98
+        },
+        {
+          "label": "OO",
+          "flights": 166380,
+          "value": 2.32
+        },
+        {
+          "label": "OH",
+          "flights": 49545,
+          "value": 2.1
+        },
+        {
+          "label": "YX",
+          "flights": 68864,
+          "value": 2.07
+        },
+        {
+          "label": "MQ",
+          "flights": 63592,
+          "value": 1.99
+        },
+        {
+          "label": "9E",
+          "flights": 49690,
+          "value": 1.92
+        },
+        {
+          "label": "F9",
+          "flights": 45860,
+          "value": 1.76
+        },
+        {
+          "label": "B6",
+          "flights": 60380,
+          "value": 1.51
+        },
+        {
+          "label": "WN",
+          "flights": 345868,
+          "value": 1.5
+        }
+      ]
+    },
+    {
+      "query": "DEPARTURE BY ORIGIN MIN 1000",
+      "groups": 10,
+      "http_ms": 162.9,
+      "rows": [
+        {
+          "label": "ASE",
+          "flights": 2918,
+          "value": 35.0
+        },
+        {
+          "label": "JAC",
+          "flights": 1610,
+          "value": 28.89
+        },
+        {
+          "label": "RDM",
+          "flights": 1486,
+          "value": 28.14
+        },
+        {
+          "label": "EGE",
+          "flights": 1880,
+          "value": 25.47
+        },
+        {
+          "label": "EYW",
+          "flights": 2516,
+          "value": 24.61
+        },
+        {
+          "label": "STT",
+          "flights": 1683,
+          "value": 23.33
+        },
+        {
+          "label": "SJU",
+          "flights": 8662,
+          "value": 20.91
+        },
+        {
+          "label": "HDN",
+          "flights": 1284,
+          "value": 20.62
+        },
+        {
+          "label": "FLL",
+          "flights": 25806,
+          "value": 20.58
+        },
+        {
+          "label": "MIA",
+          "flights": 30295,
+          "value": 20.44
+        }
+      ]
+    },
+    {
+      "query": "ARRIVAL BY MONTH",
+      "groups": 3,
+      "http_ms": 410.1,
+      "rows": [
+        {
+          "label": "2024-01",
+          "flights": 547271,
+          "value": 10.35
+        },
+        {
+          "label": "2024-03",
+          "flights": 591767,
+          "value": 6.5
+        },
+        {
+          "label": "2024-02",
+          "flights": 519221,
+          "value": 0.59
+        }
+      ]
+    },
+    {
+      "query": "WEATHER BY MONTH",
+      "groups": 3,
+      "http_ms": 214.7,
+      "rows": [
+        {
+          "label": "2024-01",
+          "flights": 126410,
+          "value": 10.27
+        },
+        {
+          "label": "2024-02",
+          "flights": 82036,
+          "value": 5.33
+        },
+        {
+          "label": "2024-03",
+          "flights": 122032,
+          "value": 4.2
+        }
+      ]
+    },
+    {
+      "query": "FLIGHTS BY AIRLINE WHERE ORIGIN=JFK",
+      "groups": 8,
+      "http_ms": 23.8,
+      "rows": [
+        {
+          "label": "B6",
+          "flights": 8417,
+          "value": 8417.0
+        },
+        {
+          "label": "DL",
+          "flights": 7099,
+          "value": 7099.0
+        },
+        {
+          "label": "9E",
+          "flights": 4310,
+          "value": 4310.0
+        },
+        {
+          "label": "YX",
+          "flights": 3818,
+          "value": 3818.0
+        },
+        {
+          "label": "AA",
+          "flights": 3770,
+          "value": 3770.0
+        },
+        {
+          "label": "AS",
+          "flights": 777,
+          "value": 777.0
+        },
+        {
+          "label": "OO",
+          "flights": 584,
+          "value": 584.0
+        },
+        {
+          "label": "HA",
+          "flights": 91,
+          "value": 91.0
+        }
+      ]
+    },
+    {
+      "query": "LATE BY DESTINATION MIN 1000 ASC",
+      "groups": 10,
+      "http_ms": 174.4,
+      "rows": [
+        {
+          "label": "MSP",
+          "flights": 28490,
+          "value": 14.42
+        },
+        {
+          "label": "ABE",
+          "flights": 1075,
+          "value": 15.0
+        },
+        {
+          "label": "AZA",
+          "flights": 1599,
+          "value": 15.05
+        },
+        {
+          "label": "HRL",
+          "flights": 1012,
+          "value": 15.23
+        },
+        {
+          "label": "MFR",
+          "flights": 1065,
+          "value": 15.45
+        },
+        {
+          "label": "GSO",
+          "flights": 2785,
+          "value": 15.82
+        },
+        {
+          "label": "EWR",
+          "flights": 30772,
+          "value": 15.9
+        },
+        {
+          "label": "MYR",
+          "flights": 2686,
+          "value": 16.02
+        },
+        {
+          "label": "MDT",
+          "flights": 1116,
+          "value": 16.03
+        },
+        {
+          "label": "SLC",
+          "flights": 27893,
+          "value": 16.09
+        }
+      ]
+    },
+    {
+      "query": "FLIGHTS BY MONTH",
+      "groups": 3,
+      "http_ms": 358.6,
+      "rows": [
+        {
+          "label": "2024-03",
+          "flights": 591767,
+          "value": 591767.0
+        },
+        {
+          "label": "2024-01",
+          "flights": 547271,
+          "value": 547271.0
+        },
+        {
+          "label": "2024-02",
+          "flights": 519221,
+          "value": 519221.0
+        }
+      ]
+    },
+    {
+      "query": "FLIGHTS BY AIRLINE WHERE ORIGIN=ORD AND MONTH=2024-02 LIMIT 5",
+      "groups": 5,
+      "http_ms": 14.1,
+      "rows": [
+        {
+          "label": "UA",
+          "flights": 6498,
+          "value": 6498.0
+        },
+        {
+          "label": "OO",
+          "flights": 3890,
+          "value": 3890.0
+        },
+        {
+          "label": "AA",
+          "flights": 3596,
+          "value": 3596.0
+        },
+        {
+          "label": "MQ",
+          "flights": 2289,
+          "value": 2289.0
+        },
+        {
+          "label": "YX",
+          "flights": 1156,
+          "value": 1156.0
+        }
+      ]
+    },
+    {
+      "query": "ARRIVAL BY MONTH WHERE AIRLINE=AA",
+      "groups": 3,
+      "http_ms": 81.8,
+      "rows": [
+        {
+          "label": "2024-01",
+          "flights": 77346,
+          "value": 19.17
+        },
+        {
+          "label": "2024-03",
+          "flights": 82259,
+          "value": 16.55
+        },
+        {
+          "label": "2024-02",
+          "flights": 74870,
+          "value": 4.84
+        }
+      ]
+    }
+  ]
+}

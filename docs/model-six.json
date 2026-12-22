@@ -1,0 +1,50 @@
+[
+  {
+    "prompt": "How many flights were there per month?",
+    "expected": "FLIGHTS BY MONTH",
+    "translated": "FLIGHTS BY MONTH",
+    "model": "qwen2.5:3b + explicit filters",
+    "match": true,
+    "ms": 1587.3
+  },
+  {
+    "prompt": "Show the average arrival delay by month.",
+    "expected": "ARRIVAL BY MONTH",
+    "translated": "ARRIVAL BY MONTH",
+    "model": "qwen2.5:3b + explicit filters",
+    "match": true,
+    "ms": 1489.5
+  },
+  {
+    "prompt": "List the top five airlines by number of flights departing ORD in February 2024.",
+    "expected": "FLIGHTS BY AIRLINE WHERE ORIGIN=ORD AND MONTH=2024-02 LIMIT 5",
+    "translated": "FLIGHTS BY AIRLINE WHERE MONTH=2024-02 AND ORIGIN=ORD LIMIT 5",
+    "model": "qwen2.5:3b + explicit filters",
+    "match": true,
+    "ms": 1348.3
+  },
+  {
+    "prompt": "Show monthly average arrival delay for AA.",
+    "expected": "ARRIVAL BY MONTH WHERE AIRLINE=AA",
+    "translated": "ARRIVAL BY MONTH WHERE AIRLINE=AA",
+    "model": "qwen2.5:3b + explicit filters",
+    "match": true,
+    "ms": 1145.0
+  },
+  {
+    "prompt": "Rank airlines by flight count from JFK, top 10.",
+    "expected": "FLIGHTS BY AIRLINE WHERE ORIGIN=JFK",
+    "translated": "FLIGHTS BY AIRLINE WHERE ORIGIN=JFK LIMIT 10",
+    "model": "qwen2.5:3b + explicit filters",
+    "match": true,
+    "ms": 1178.0
+  },
+  {
+    "prompt": "What percentage of total attributed delay minutes was due to weather by month?",
+    "expected": "WEATHER BY MONTH",
+    "translated": "WEATHER BY MONTH",
+    "model": "qwen2.5:3b + explicit filters",
+    "match": true,
+    "ms": 1521.9
+  }
+]

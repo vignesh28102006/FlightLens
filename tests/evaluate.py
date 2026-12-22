@@ -36,6 +36,7 @@ def wait_for_import():
 # Each pair stores [numerator, denominator] for one group.
 def reference():
     tables=[defaultdict(lambda:[0,0]) for _ in range(9)]
+    sizes={i:defaultdict(int) for i in (0,1,5)}
     total=0
     def add(i,key,num,den):
         row=tables[i][key]
@@ -48,6 +49,9 @@ def reference():
             for date,air,org,dst,dep,arr,cancel,div,*causes in rows:
                 total+=1
                 m=date[:7]
+                sizes[0][air]+=1
+                sizes[1][org]+=1
+                sizes[5][dst]+=1
                 add(0,air,int(float(cancel))*100,1)
                 if dep: add(1,org,int(float(dep)),1)
                 if arr:
@@ -64,7 +68,7 @@ def reference():
     expected=[]
     for i,table in enumerate(tables):
         expected.append({key:float((Decimal(n)/Decimal(d or 1)).quantize(Decimal(".01"),rounding=ROUND_HALF_UP))
-                         for key,(n,d) in table.items()})
+                         for key,(n,d) in table.items() if i not in sizes or sizes[i][key]>=1000})
     return total,expected
 
 def ask(s,mode,text):
@@ -87,9 +91,9 @@ def main():
         assert rows
         for row in rows:
             assert row["value"]==expected[i][row["label"]],(text,row)
-        if i in (2,3,4,6,7,8):
-            top=sorted(expected[i],key=lambda k:(-expected[i][k],k))[:5 if i==7 else 10]
-            assert [row["label"] for row in rows]==top
+        sign=1 if i==5 else -1
+        top=sorted(expected[i],key=lambda k:(sign*expected[i][k],k))[:5 if i==7 else 10]
+        assert [row["label"] for row in rows]==top
         cases.append(dict(query=text,groups=len(rows),http_ms=ms,rows=rows))
         print("Verified",text,len(rows),flush=True)
     for i,question in enumerate(state["examples"]):
@@ -108,7 +112,10 @@ def main():
                  ("List the top five airlines by number of flights departing ORD in February 2024.",7),
                  ("Show monthly average arrival delay for AA.",8),
                  ("Rank airlines by flight count from JFK, top 10.",4),
-                 ("What percentage of total attributed delay minutes was due to weather by month?",3)]
+                 ("What percentage of total attributed delay minutes was due to weather by month?",3),
+                 ("Which carriers have the highest cancellation percentages with at least 1000 flights?",0),
+                 ("Rank origin airports by average departure delay with at least 1000 flights.",1),
+                 ("Which destinations had the lowest late arrival rates with at least 1000 flights?",5)]
         results=[]
         for prompt,i in prompts:
             r,ms=ask(s,"model",prompt)
