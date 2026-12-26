@@ -1,3 +1,5 @@
+![FlightLens cover with a flight path plotted on a chart.](.github/assets/project-cover.jpg)
+
 # FlightLens
 
 [![Verify](https://github.com/vignesh28102006/FlightLens/actions/workflows/verify.yml/badge.svg)](https://github.com/vignesh28102006/FlightLens/actions)
